@@ -1,4 +1,5 @@
 manifest:
+  version: 1.2
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
@@ -11,6 +12,33 @@ manifest:
       remote: cormoran
       revision: main+dya
       import: app/west.yml
+      clone-depth: 1
+    - name: zephyr
+      remote: cormoran
+      revision: v4.1.0+zmk-fixes+nrf-half-duplex-uart
+      clone-depth: 1
+      import:
+        name-blocklist:
+          - ci-tools
+          - hal_altera
+          - hal_cypress
+          - hal_infineon
+          - hal_microchip
+          - hal_nxp
+          - hal_openisa
+          - hal_xtensa
+          - hal_st
+          - hal_ti
+          - loramac-node
+          - mcuboot
+          - mcumgr
+          - net-tools
+          - openthread
+          - edtt
+          - trusted-firmware-m
+          - chre
+
+    # ---- ZMK 4.1 DYA feature modules ----
     - name: zmk-behavior-runtime-sensor-rotate
       remote: cormoran
       revision: main
@@ -27,7 +55,25 @@ manifest:
       remote: cormoran
       revision: main
 
-    # dya studio stuff
+    # ---- DYA Studio: runtime combos / macros / tap dance ----
+    # These modules import zmk-feature-custom-settings themselves.
+    - name: zmk-feature-custom-settings
+      remote: cormoran
+      revision: main
+    - name: zmk-feature-runtime-macro
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-runtime-combo
+      remote: cormoran
+      revision: main
+      import: true
+    - name: zmk-feature-runtime-tapdance
+      remote: cormoran
+      revision: main
+      import: true
+
+    # ---- DYA Studio diagnostics & devtool ----
     - name: zmk-feature-device-info
       remote: cormoran
       revision: main
